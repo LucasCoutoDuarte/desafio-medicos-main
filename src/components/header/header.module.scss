@@ -1,0 +1,85 @@
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid gray;
+
+  .boxLogo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    img {
+      width: 32px;
+    }
+
+    h1 {
+      font-size: 1rem;
+    }
+  }
+}
+
+/* Botão hamburguer */
+.menuButton {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Menu mobile fechado */
+nav {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: white;
+  position: absolute;
+  top: 70px;
+  right: 0;
+  width: 100%;
+  padding: 1.5rem;
+  border-bottom: 2px solid gray;
+
+  a {
+    text-decoration: none;
+    color: black;
+    font-size: 1rem;
+    font-weight: 500;
+
+    &:last-child {
+      background-color: #00745a;
+      color: white;
+      border-radius: 8px;
+      padding: 0.6rem 1.3rem;
+      text-align: center;
+    }
+  }
+}
+
+/* Menu aberto no mobile */
+.navOpen {
+  display: flex;
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+  header {
+    padding: 1rem 6rem;
+  }
+
+  .menuButton {
+    display: none;
+  }
+
+  nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    width: auto;
+    padding: 0;
+    border: none;
+  }
+}
