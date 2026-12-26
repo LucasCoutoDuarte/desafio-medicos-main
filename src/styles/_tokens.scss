@@ -1,0 +1,32 @@
+$green: #00745a;
+$green-dark: #005643;
+$green-light: #0bc197;
+$green-soft: #eef7f4;
+$ink: #14211d;
+$muted: #4c5b56;
+$line: #d5dfdb;
+$error: #b42318;
+
+$radius: 12px;
+$page-width: 1200px;
+$gutter: 1.5rem;
+
+@mixin tablet {
+  @media (min-width: 640px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: 900px) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $page-width;
+  margin: 0 auto;
+  padding-left: $gutter;
+  padding-right: $gutter;
+}

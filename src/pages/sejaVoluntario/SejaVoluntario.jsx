@@ -1,70 +1,43 @@
+import VolunteerForm from "./VolunteerForm";
 import S from "./sejaVoluntario.module.scss";
+
+const BENEFICIOS = [
+  {
+    title: "Impacto Direto",
+    text: "Sua dedicação salva vidas e transforma comunidades.",
+  },
+  {
+    title: "Crescimento Pessoal",
+    text: "Desenvolva habilidades e cresça profissionalmente.",
+  },
+  {
+    title: "Comunidade",
+    text: "Faça parte de uma rede de profissionais comprometidos.",
+  },
+];
 
 export default function SejaVoluntario() {
   return (
-    <div className={S.container}>
+    <>
+      <title>Seja Voluntário | Médicos & Dentistas</title>
 
-      {/* Título */}
-      <section className={S.headerSection}>
+      <section className={S.intro}>
         <h1>Seja Voluntário</h1>
         <p>Junte-se a nós e faça a diferença na vida de pessoas que precisam</p>
-      </section>
 
-      {/* CARDS */}
-      <section className={S.cardsSection}>
-        <div className={S.card}>
-          <h2>Impacto Direto</h2>
-          <p>
-            Sua dedicação salva vidas e
-            <br />
-            transforma comunidades.
-          </p>
-        </div>
-
-        <div className={S.card}>
-          <h2>Crescimento Pessoal</h2>
-          <p>
-            Desenvolva habilidades e cresça
-            <br />
-            profissionalmente.
-          </p>
-        </div>
-
-        <div className={S.card}>
-          <h2>Comunidade</h2>
-          <p>
-            Faça parte de uma rede de
-            <br />
-            profissionais comprometidos.
-          </p>
+        <div className={S.cards}>
+          {BENEFICIOS.map(({ title, text }) => (
+            <article key={title} className={S.card}>
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* FORMULÁRIO */}
-      <section className={S.formSection}>
-        <div className={S.formBox}>
-          <h3>Inscrição para Voluntários</h3>
-
-          <label>Dados Pessoais</label>
-
-          <div className={S.row}>
-            <input type="text" placeholder="Seu Nome *" />
-            <input type="email" placeholder="Seu Email *" />
-          </div>
-
-          <input type="text" placeholder="Seu Telefone *" />
-
-          <label>Mensagem Adicional</label>
-          <textarea placeholder="Conte-nos porque você quer ser voluntário..." />
-
-          <p className={S.infoText}>
-            Entraremos em contato para mais informações
-          </p>
-
-          <button className={S.button}>Enviar Inscrição</button>
-        </div>
+      <section className={S.formSection} aria-labelledby="titulo-inscricao">
+        <VolunteerForm />
       </section>
-
-    </div>
+    </>
   );
 }

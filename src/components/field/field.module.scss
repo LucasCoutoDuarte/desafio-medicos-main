@@ -1,0 +1,47 @@
+@use "../../styles/tokens" as *;
+
+.field {
+  flex: 1;
+
+  label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  small {
+    color: $muted;
+    font-weight: 400;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #7d8c87;
+    border-radius: 8px;
+    background: #fff;
+
+    &::placeholder {
+      color: #66756f;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: $error;
+    }
+  }
+
+  textarea {
+    display: block;
+    resize: vertical;
+  }
+}
+
+.error {
+  margin-top: 0.35rem;
+  color: $error;
+  font-size: 0.875rem;
+}

@@ -1,115 +1,64 @@
+@use "../../styles/tokens" as *;
+
 .footer {
-  background: #0c0c0c;
-  color: #fff;
-  padding: 4rem 6rem;
+  padding: 3.5rem 0 2rem;
+  background: #0c1412;
+  color: #dfe8e5;
 
-  .content {
-    display: flex;
-    justify-content: space-between;
-    gap: 3rem;
-    flex-wrap: wrap;
+  h2 {
+    margin-bottom: 1rem;
+    color: $green-light;
+    font-size: 1rem;
   }
 
-  .column {
-    min-width: 250px;
-
-    h4 {
-      margin-bottom: 1rem;
-      color: #0bc197;
-      font-weight: 600;
-    }
-
-    p {
-      opacity: 0.85;
-      line-height: 1.5;
-    }
-
-    ul {
-      list-style: none;
-      margin-top: 1rem;
-
-      li {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        margin-bottom: 0.8rem;
-        opacity: 0.9;
-
-        /* ÍCONES (Email, Telefone, Localização) */
-        svg {
-          stroke: white !important;
-          fill: none !important;
-          color: white !important;
-          flex-shrink: 0;
-        }
-
-        /* Para garantir que o pin não fique preenchido */
-        svg circle,
-        svg path {
-          fill: none !important;
-          stroke: white !important;
-        }
-
-        a {
-          color: white;
-          text-decoration: none;
-
-          &:hover {
-            color: #0bc197;
-          }
-        }
-      }
-    }
+  ul {
+    list-style: none;
   }
 
-  .brand {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  li {
+    margin-bottom: 0.6rem;
   }
 
-  .logoIcon {
-    width: 38px;
-    height: 38px;
-    background: #0bc197;
-    border-radius: 8px;
+  li,
+  li a {
     display: flex;
     align-items: center;
-    justify-content: center;
-
-    svg {
-      stroke: white !important;
-      fill: white !important;
-    }
+    gap: 0.7rem;
   }
 
-  .copy {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid #333;
-    text-align: center;
-    font-size: 0.85rem;
-    opacity: 0.7;
+  a {
+    color: #fff;
+    text-decoration: none;
+
+    &:hover {
+      color: $green-light;
+    }
   }
 }
 
+.content {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2.5rem 4rem;
+}
 
-/* RESPONSIVO */
-@media (max-width: 768px) {
-  .footer {
-    padding: 3rem 2rem;
+.about {
+  max-width: 20rem;
+}
 
-    .content {
-      flex-direction: column;
-      text-align: center;
-    }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+}
 
-    ul li {
-      justify-content: center;
-    }
-
-    .logoIcon {
-      margin: 0 auto;
-    }
-  }
+.copy {
+  @include container;
+  margin-top: 2.5rem;
+  color: #a9b8b3;
+  font-size: 0.875rem;
 }

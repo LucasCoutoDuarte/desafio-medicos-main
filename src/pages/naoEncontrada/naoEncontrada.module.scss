@@ -1,0 +1,19 @@
+@use "../../styles/tokens" as *;
+
+.container {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+  text-align: center;
+}
+
+.code {
+  color: $green;
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+}
